@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Fines</title>
+    </head>
+    <body>
+        <h1>Fined Vehicles</h1>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Track ID</th>
+                    <th>Speed</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fine in fines %}
+                <tr>
+                    <td>{{ fine[3] }}</td>
+                    <td>{{ fine[5] }} km/h</td>
+                    <td><span style="color: red;">Fine</span></td>
+                    <td>
+                        <form action="{{ url_for('send_email_route', vehicle_id=fine[3]) }}" method="POST">
+                            <button type="submit" class="btn">Send Email</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vehicle List</title>
+    </head>
+    <body>
+        <h1>Vehicle List</h1>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Track ID</th>
+                    <th>Class Name</th>
+                    <th>Speed</th>
+                    <th>Number Plate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vehicle in vehicles %}
+                <tr>
+                    <td>{{ vehicle[1] }}</td>
+                    <td>{{ vehicle[2] }}</td>
+                    <td>{{ vehicle[3] }}</td>
+                    <td>{{ vehicle[4] }}</td>
+                    <td>{{ vehicle[5] }} km/h</td>
+                    <td>{{ vehicle[6] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </body>
+</html>
